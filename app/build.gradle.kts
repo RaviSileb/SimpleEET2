@@ -1,6 +1,5 @@
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
@@ -8,12 +7,16 @@ plugins {
 
 android {
     namespace = "com.simpleeet2.app"
-    compileSdk = 35
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId = "com.simpleeet2.app"
         minSdk = 33
-        targetSdk = 35
+        targetSdk = 37
         versionCode = 201
         versionName = "2.1.0"
 
